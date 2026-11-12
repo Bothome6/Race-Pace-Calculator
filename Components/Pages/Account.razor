@@ -4,7 +4,6 @@
 @using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.EntityFrameworkCore.Metadata
 @using NEA_Rowing_Calculation_Website.Data
-@using NEA_Rowing_Calculation_Website.Migrations
 @using NEA_Rowing_Calculation_Website.Model
 @using SQLitePCL
 @inject AuthenticationStateProvider AuthenticationStateProvider
@@ -52,6 +51,14 @@ else
 
     <button class="DoneButton" @onclick="Done" disabled="@isProcessing">Done</button>
     <button class="AbandonButton" @onclick="Abandon" disabled="@isProcessing">Abandon</button>
+
+    @if (progress is not null)
+{
+    <p>
+        Workout Progress: @progress.CompletedSessions of 
+        @progress.TotalSessions sessions completed.
+    </p>
+}
 }
 
 @code {
@@ -61,6 +68,24 @@ else
     private Workout? activePlan;
     private WorkoutSession? nextSession;
     public string message = "";
+    private WorkoutProgress? progress;
+
+    private async Task RefreshPlanDetailsAsync(ApplicationDbContext db)
+    {
+        if (activePlan is null || userId is null)
+        {
+            progress = null;
+        }
+        else
+        {
+            progress = await WorkoutProgressQuery.ForPlanAsync(db, activePlan.WorkoutID, userId);
+        }
+
+        nextSession = activePlan?.Sessions
+            .Where(s => s.Done == false)
+            .OrderBy(s => s.PlannedDate)
+            .FirstOrDefault();
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -85,7 +110,9 @@ else
                 .OrderBy(s => s.PlannedDate)
                 .FirstOrDefault();
             }
+            await RefreshPlanDetailsAsync(db);
         }
+
         isLoading = false;
     }
 
@@ -109,14 +136,15 @@ else
 
                 activePlan = await db.Workouts.Include(BeingChecked => BeingChecked.Sessions)
                 .FirstOrDefaultAsync(beingChecked => beingChecked.WorkoutID == activePlan.WorkoutID && !beingChecked.Abandoned);
+                await RefreshPlanDetailsAsync(db);
 
-                    if (activePlan != null)
+                    @* if (activePlan != null)
                     {
                     nextSession = activePlan.Sessions
                         .Where(s => s.Done == false)
                         .OrderBy(s => s.PlannedDate)
                         .FirstOrDefault();
-                    }
+                    } *@
                 }
 
         }
@@ -143,6 +171,7 @@ else
                 await db.SaveChangesAsync();
                 activePlan = null;
                 nextSession = null;
+                progress = null;
 
                 message = "Plan Abandoned";
             }

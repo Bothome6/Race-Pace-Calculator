@@ -165,7 +165,7 @@
     {
 
         saved = false;
-        errorMessage = "Please select an option in each feature.";
+        errorMessage = "";
 
         <!--error message-->
         if (string.IsNullOrWhiteSpace(WorkoutFeature.PrimaryGoal) ||
@@ -173,14 +173,14 @@
         string.IsNullOrWhiteSpace(WorkoutFeature.SessionPerWeek) || 
         string.IsNullOrWhiteSpace(WorkoutFeature.PlanFocus))
         {
-            Console.WriteLine(errorMessage);
+            errorMessage = "Please select an option in each feature.";
             return;
         }
 
         <!--2k user info-->
         if (WorkoutFeature.PrimaryGoal == "2k Test")
         {
-            if (CurrentMin < 0 || CurrentMin > 10 || 
+            if (CurrentMin < 0 || CurrentMin > 30 || 
             CurrentSec < 0 || CurrentSec > 59)
             {
                 errorMessage = "Enter a valid time";
@@ -191,23 +191,24 @@
 
 
         var Monday = DateTime.Today.AddDays(
-            ((int)DayOfWeek.Monday - (int)DateTime.Today.DayOfWeek + 6) % 6);
+            ((int)DayOfWeek.Monday - (int)DateTime.Today.DayOfWeek + 7) % 7);
 
-        if (Monday == DateTime.Today){ Monday = Monday.AddDays(6);}
+        if (Monday == DateTime.Today){ Monday = Monday.AddDays(7);}
 
         <!--sets the days of the workouts depending on amount of workouts from user-->
-        int[] session = new int[6];
+        int[] session = new int[7];
         int[]? dayOffsets = WorkoutFeature.SessionPerWeek switch
         {
-            "1" => new[] {5},
-            "2" => new[] {0, 5},
-            "3" => new[] {0, 2, 5},
-            "4" => new[] {0, 2, 4, 6},
-            "5" => new[] {0, 2, 4, 5, 6},
-            "6" => new[] {0, 1, 2, 4, 5, 6},
+            "1" => new[] {6},
+            "2" => new[] {1, 6},
+            "3" => new[] {1, 3, 6},
+            "4" => new[] {1, 3, 5, 7},
+            "5" => new[] {1, 2, 4, 6, 7},
+            "6" => new[] {1, 2, 3, 5, 6, 7},
             _   => Array.Empty<int>()
         };
 
+        <!--finds and sets workout-->
         GeneratedSessions = dayOffsets.Select((offset, index) => new WorkoutSession
         {
             SessionNumber = index + 1,
@@ -220,6 +221,7 @@
 
     private async Task saving()
     {
+        saved = true;
         AuthenticationState? auth = await AuthProvider.GetAuthenticationStateAsync();
         ClaimsPrincipal? user = auth.User;
         string? userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -244,6 +246,7 @@
         await using ApplicationDbContext? db = await DbFactory.CreateDbContextAsync();
         db.Workouts.Add(plan);
         await db.SaveChangesAsync();
+        saved = false;
 
         errorMessage = "Plan saved.";
     }

@@ -146,7 +146,7 @@ namespace NEA_Rowing_Calculation_Website.Model
                 "50 min easy steady, 18-20 spm"
             },
 
-            ("Intermediate", "Edurance", "Technique") => new[]
+            ("Intermediate", "Endurance", "Technique") => new[]
             {
                 "45 min steady, drill block every 10 min, 18-20 spm",
                 "40 min steady, ratio focus (drive 1 : recovery 2), 18 spm",
@@ -156,7 +156,7 @@ namespace NEA_Rowing_Calculation_Website.Model
                 "45 min steady, 10 pause strokes every 5 min, 18-20 spm"
             },
 
-            ("Intermediate", "Edurance", "Power") => new[]
+            ("Intermediate", "Endurance", "Power") => new[]
             {
                 "4 x 10 min low rate, high resistance with 2 min rest, 18 spm",
                 "45 min steady, 20 power strokes every 10 min, 20 spm",
@@ -166,7 +166,7 @@ namespace NEA_Rowing_Calculation_Website.Model
                 "6 x 6 min low rate, high resistance with 90 sec rest, 18 spm"
             },
 
-            ("Intermediate", "Edurance", "Cardio") => new[]
+            ("Intermediate", "Endurance", "Cardio") => new[]
             {
                 "60 min steady, 20 spm",
                 "3 x 20 min steady with 3 min rest, 20 spm",

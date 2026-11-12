@@ -61,7 +61,7 @@
             errorMessage = "Enter a valid distance";
             return;
         }
-        if (targetMin < 0 || targetMin > 30 || 
+        if (targetMin < 0 || targetMin > 1000 || 
         targetSec < 0 || targetSec > 59)
         {
             errorMessage = "Enter a valid time";
@@ -72,6 +72,6 @@
         double pace = (double)targetTime / distance.Value * 500;
         int  minutes = (int)(pace / 60);
         double seconds = pace % 60;
-        resultText = $"{minutes}:{seconds:00}"; 
+        resultText = $"{minutes}:{seconds:00.0}"; 
     }
 }

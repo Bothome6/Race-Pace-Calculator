@@ -33,7 +33,7 @@
 
 <div>
     <h2><strong>Formula Used</strong></h2>
-    <p>Both watt conversions use the standard power-pace relationship derived from rowing physics: Watts = 2.8 ÷ (split_sec / 500)³. The relationship is cubic — going from 2:00 to 1:55 costs ~18 watts, but going from 1:35 to 1:30 costs ~45 watts for the same 5-second gain. The faster you row, the more expensive each second becomes.</p>
+    <p>Both watt conversions use the standard power-pace relationship derived from rowing physics: Watts = 2.8 ÷ (split_sec / 500)³. The relationship is cubic — going from 2:00 to 1:55 costs ~28 watts, but going from 1:35 to 1:30 costs ~72 watts for the same 5-second gain. The faster you row, the more expensive each second becomes.</p>
     <p><strong>watts = 2.80/pace³</strong></p>
     <p><strong>pace = ³√(2.80/watts)</strong></p>
 
@@ -53,7 +53,7 @@
         double pace = (double)targetTime / distance.Value * 500;
         double minutes = (pace / 60);
         double seconds = pace % 60;
-        resultText = $"{minutes}:{seconds:00}";
+        resultText = $"{minutes}:{seconds:00.0}";
         return (double)pace;
     }
 
@@ -78,7 +78,7 @@
             errorMessage = "Enter a valid distance";
             return;
         }
-        if (targetMin < 0 || targetMin > 30 || 
+        if (targetMin < 0 || targetMin > 1000 || 
         targetSec < 0 || targetSec > 59)
         {
             errorMessage = "Enter a valid time";
