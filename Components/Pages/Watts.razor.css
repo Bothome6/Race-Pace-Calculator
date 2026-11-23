@@ -125,6 +125,32 @@ p > b {
     font-variant-numeric: tabular-nums;
 }
 
+/* ---------- explanation sections under the calculator ---------- */
+h2 {
+    margin: 2.5rem 0 0.75rem;
+    padding-top: 1.75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy);
+    border-top: 1px solid var(--border);
+}
+
+p {
+    line-height: 1.65;
+}
+
+/* formula lines, e.g. <p><strong>watts = 2.80/pace³</strong></p> */
+p > strong {
+    display: block;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--navy);
+    background: #f4f8fb;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+}
+
 @media (max-width: 700px) {
     h3 { font-size: 1.6rem; }
 }

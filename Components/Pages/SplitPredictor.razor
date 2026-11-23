@@ -3,8 +3,6 @@
 @rendermode InteractiveServer
 
 <h1>Split Predictor</h1>
-<p>Model-based estimate tool for logging and planning: choose power-law and project finish times.</p>
-
 <div>
     <label>Distance (meters):</label>
     <input type="number" @bind="distance" />
@@ -90,8 +88,6 @@
     private string? fiveResultText;
     private string? sixResultText;
     private string errorMessage = "";
-    private bool errorCheck = false;
-
 
     private int CalculateSplitTime()
     {
@@ -109,7 +105,6 @@
         fiveResultText = null;
         sixResultText = null;
         
-        errorCheck = true;
         errorMessage = "";
 
         if (distance is null || targetMin is null || targetSec is null)
@@ -128,7 +123,6 @@
             errorMessage = "Enter a valid time";
             return;
         }
-        errorCheck = false;
         double basePace = CalculateSplitTime();
 
         firstResultText = PredictedTime(basePace, 100);

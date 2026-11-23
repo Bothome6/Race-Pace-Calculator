@@ -23,6 +23,21 @@ p {
     font-size: 1.05rem;
 }
 
+/* "Your next sessions:" line */
+p:first-of-type {
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* the Date and Workout lines get an accent bar */
+p + p {
+    margin-bottom: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+}
+
 button {
     margin-right: 0.6rem;
     padding: 0.65rem 1.5rem;
@@ -64,6 +79,12 @@ button:focus-visible {
 
 .AbandonButton:hover:not(:disabled) {
     background: #fdeceb;
+}
+
+/* progress line under the buttons */
+button + p {
+    margin-top: 1.25rem;
+    color: var(--muted);
 }
 
 @media (max-width: 700px) {

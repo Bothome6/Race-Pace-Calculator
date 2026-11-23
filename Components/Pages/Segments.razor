@@ -166,12 +166,13 @@
         //calculating the segment
         int totalSegments = distance.Value / distanceOptions.Value;
         int remainder = distance.Value % distanceOptions.Value;
-        int targetTime = (targetMin.Value * 60) + targetSec.Value;
-
-        double baseSplit = (double)targetTime / distance.Value * 500;
-        int segmentRow = 0;
         int finalTotalSegments = remainder > 0 ? totalSegments + 1 : totalSegments;
 
+        <!--calculate base split for positive and negative strategy to use-->
+        int targetTime = (targetMin.Value * 60) + targetSec.Value;
+        double baseSplit = (double)targetTime / distance.Value * 500;
+        int segmentRow = 0;
+        
         <!--creates multiple splits depending on amount of segments-->
         for (int start = 0; start < distance.Value; start += distanceOptions.Value)
         {

@@ -62,7 +62,6 @@
     @if (WorkoutFeature.PrimaryGoal == "2k Test")
     {
     <h4>Enter Current 2k Split</h4>
-    <p>If you have done one.</p>
 
     <div>
         <label for="quantity" >Minutes:</label>
@@ -116,7 +115,7 @@
 }
 
     <div>
-        <button @onclick="saving">Save Table</button>
+        <button @onclick="Saving">Save Table</button>
     </div>
 
 @code
@@ -219,7 +218,7 @@
         saved = true;
     }
 
-    private async Task saving()
+    private async Task Saving()
     {
         saved = true;
         AuthenticationState? auth = await AuthProvider.GetAuthenticationStateAsync();

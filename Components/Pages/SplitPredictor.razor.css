@@ -1,4 +1,4 @@
-h3 {
+h1 {
     position: relative;
     margin: 0 0 1.5rem;
     padding-bottom: 0.75rem;
@@ -8,7 +8,7 @@ h3 {
     border-bottom: 3px solid var(--accent-soft);
 }
 
-h3::after {
+h1::after {
     content: "";
     position: absolute;
     left: 0;
@@ -145,6 +145,51 @@ tr:last-child td {
     border-bottom: 0;
 }
 
+/* ---------- explanation sections under the calculator ---------- */
+h2 {
+    margin: 2.5rem 0 0.75rem;
+    padding-top: 1.75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy);
+    border-top: 1px solid var(--border);
+}
+
+p {
+    line-height: 1.65;
+}
+
+/* formula lines, e.g. <p><strong>watts = 2.80/pace³</strong></p> */
+p > strong {
+    display: block;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--navy);
+    background: #f4f8fb;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+}
+
+/* short intro under the title */
+h1 + p {
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
+/* FAQ questions (h4 directly inside the explanation div) */
+div > h4 {
+    margin: 1.5rem 0 0.35rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--navy);
+}
+
+div > h4 + p {
+    margin-top: 0;
+}
+
 @media (max-width: 700px) {
-    h3 { font-size: 1.6rem; }
+    h1 { font-size: 1.6rem; }
 }
