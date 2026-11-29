@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Runtime.CompilerServices;
-using NuGet.Protocol.Plugins;
 
 namespace NEA_Rowing_Calculation_Website.Model
 {

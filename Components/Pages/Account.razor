@@ -2,10 +2,8 @@
 @using System.Security.Claims
 @using System.Threading.Tasks
 @using Microsoft.AspNetCore.Components.Authorization
-@using Microsoft.EntityFrameworkCore.Metadata
 @using NEA_Rowing_Calculation_Website.Data
 @using NEA_Rowing_Calculation_Website.Model
-@using SQLitePCL
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject AuthenticationStateProvider AuthProvider
 @using Microsoft.EntityFrameworkCore
@@ -104,7 +102,6 @@ else
             .FirstOrDefaultAsync(beingChecked => beingChecked.UserID == userId && !beingChecked.Abandoned);
             if (activePlan != null)
             {
-                <!--finds the next session-->
                 nextSession = activePlan.Sessions
                 .Where(s => s.Done == false)
                 .OrderBy(s => s.PlannedDate)
@@ -137,14 +134,6 @@ else
                 activePlan = await db.Workouts.Include(BeingChecked => BeingChecked.Sessions)
                 .FirstOrDefaultAsync(beingChecked => beingChecked.WorkoutID == activePlan.WorkoutID && !beingChecked.Abandoned);
                 await RefreshPlanDetailsAsync(db);
-
-                    @* if (activePlan != null)
-                    {
-                    nextSession = activePlan.Sessions
-                        .Where(s => s.Done == false)
-                        .OrderBy(s => s.PlannedDate)
-                        .FirstOrDefault();
-                    } *@
                 }
 
         }
@@ -159,14 +148,14 @@ else
         }
         else
         {
-            <!--finds plan which match with workout and user id-->
+            //finds plan which match with workout and user id
             await using ApplicationDbContext db = await DbFactory.CreateDbContextAsync();
             activePlan = await db.Workouts
             .FirstOrDefaultAsync(p => p.WorkoutID == activePlan.WorkoutID && p.UserID == userId);
 
             if (activePlan != null)
             {
-                <!--removes from account-->
+                //removes from account
                 activePlan.Abandoned = true;
                 await db.SaveChangesAsync();
                 activePlan = null;

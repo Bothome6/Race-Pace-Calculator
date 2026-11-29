@@ -1,9 +1,6 @@
 @page "/workout-generator"
-@using System.ComponentModel
 @using System.Security.Claims
-@using System.Security.Cryptography.Pkcs
 @using Microsoft.AspNetCore.Components.Authorization
-@using Microsoft.CodeAnalysis.CSharp.Syntax
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject AuthenticationStateProvider AuthProvider
 @using Microsoft.EntityFrameworkCore
@@ -65,12 +62,12 @@
 
     <div>
         <label for="quantity" >Minutes:</label>
-        <input type="number" id="quantity" name="quantity" @bind="CurrentMin" />
+        <input type="number" id="CurrentMin" name="quantity" @bind="CurrentMin" />
     </div>
 
     <div>
         <label for="quantity" >Seconds:</label>
-        <input type="number" id="quantity" name="quantity" @bind="CurrentSec" />
+        <input type="number" id="CurrentSec" name="quantity" @bind="CurrentSec" />
     </div>
     }
 
@@ -122,14 +119,14 @@
 {
     private Workout WorkoutFeature = new Workout();
     private bool saved = false;
-    private int CurrentMin;
-    private int CurrentSec;
+    private int? CurrentMin;
+    private int? CurrentSec;
     string errorMessage = "";
     private string? resultText;
     private List<WorkoutSession> GeneratedSessions {get;set;} = new List<WorkoutSession>();
     private string? userId;
 
-    <!--finds a workout specific to a day-->
+    //finds a workout specific to a day
     public string GetWorkoutForDay(DayOfWeek day)
     {
         return GeneratedSessions
@@ -137,14 +134,14 @@
         ?.TaskDescription;
     }
 
-    <!--identifying the page to the user-->
+    //identifying the page to the user
     protected override async Task OnInitializedAsync()
     {
         var state = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         userId = state.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
     }
 
-    <!--replace "2k split" with the users 2k-->
+    //replace "2k split" with the users 2k
     private string Change2kDescription(int index)
     {
         var description = WorkoutFeature.WorkoutInformation[index];
@@ -159,24 +156,27 @@
     }
 
         
-    <!--generating the table layout-->
+    //generating the table layout
     private void Generating()
     {
 
         saved = false;
         errorMessage = "";
 
-        <!--error message-->
+        //error message
         if (string.IsNullOrWhiteSpace(WorkoutFeature.PrimaryGoal) ||
         string.IsNullOrWhiteSpace(WorkoutFeature.ExperienceLevel) ||
         string.IsNullOrWhiteSpace(WorkoutFeature.SessionPerWeek) || 
-        string.IsNullOrWhiteSpace(WorkoutFeature.PlanFocus))
+        string.IsNullOrWhiteSpace(WorkoutFeature.PlanFocus) || 
+        (CurrentMin is null || CurrentSec is null) ||
+        (CurrentMin <= 0 || CurrentMin >= 20) ||
+        (CurrentSec < 0 || CurrentSec >=59))
         {
             errorMessage = "Please select an option in each feature.";
             return;
         }
 
-        <!--2k user info-->
+        //2k user info
         if (WorkoutFeature.PrimaryGoal == "2k Test")
         {
             if (CurrentMin < 0 || CurrentMin > 30 || 
@@ -194,20 +194,20 @@
 
         if (Monday == DateTime.Today){ Monday = Monday.AddDays(7);}
 
-        <!--sets the days of the workouts depending on amount of workouts from user-->
+        //sets the days of the workouts depending on amount of workouts from user
         int[] session = new int[7];
         int[]? dayOffsets = WorkoutFeature.SessionPerWeek switch
         {
-            "1" => new[] {6},
-            "2" => new[] {1, 6},
-            "3" => new[] {1, 3, 6},
-            "4" => new[] {1, 3, 5, 7},
-            "5" => new[] {1, 2, 4, 6, 7},
-            "6" => new[] {1, 2, 3, 5, 6, 7},
+            "1" => new[] {5},
+            "2" => new[] {0, 5},
+            "3" => new[] {0, 2, 5},
+            "4" => new[] {0, 2, 4, 6},
+            "5" => new[] {0, 1, 3, 5, 6},
+            "6" => new[] {0, 1, 2, 4, 5, 6},
             _   => Array.Empty<int>()
         };
 
-        <!--finds and sets workout-->
+        //finds and sets workout
         GeneratedSessions = dayOffsets.Select((offset, index) => new WorkoutSession
         {
             SessionNumber = index + 1,

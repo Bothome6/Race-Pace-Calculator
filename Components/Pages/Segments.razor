@@ -1,26 +1,23 @@
 @page "/segments"
-@using System.Security.Cryptography.Pkcs
-@using Microsoft.CodeAnalysis.CSharp.Syntax
-
 @rendermode InteractiveServer
 
-<h1>Segment-Segment Planner</h1>
+<h1>Segment Planner</h1>
 
 <div>
     <label id="distance" for="quantity">Distance (meters):</label>
-    <input id="quantity" type="number" name="quantity" @bind="distance" />
+    <input id="distance" type="number" name="quantity" @bind="distance" />
 </div>
 
-<h4>Target Time</h4>
+<h4>Target Time</h4
 
 <div>
     <label id="targetMin" for="quantity" >Minutes:</label>
-    <input id="quantity" type="number" name="quantity" @bind="targetMin" />
+    <input id="targetMin" type="number" name="quantity" @bind="targetMin" />
 </div>
 
 <div>
     <label id="targetSec" for="quantity" >Seconds:</label>
-    <input id="quantity" type="number" name="quantity" @bind="targetSec"/>
+    <input id="targetSec" type="number" name="quantity" @bind="targetSec"/>
 </div>
 
 <div>
@@ -72,7 +69,7 @@
 
 <div>
     <h2><strong>Why using a Segment Planner</strong></h2>
-    <p>The planner exists so that the decision about how hard to go out is made here, at a desk, rather than on the erg with a rising heart rate. Set the distance, choose how many sections to break it into, and push the effort up or down section by section — the projected time, average split and power update as you go.</p>
+    <p>The planner exists so that the decision about how hard to go out is made here, at a desk, rather than on the erg with a rising heart rate. Set the distance, choose how many sections to break it into, and push the effort up or down section by section.</p>
     
     <h2><strong>Worked Example</strong></h2>
     <p>Say the target is 7:15. That is an average of 1:48.8 per 500 m. Three ways to distribute it, all finishing on the same time:</p>
@@ -85,28 +82,28 @@
         </thead>
         <tbody>
             <tr>
-                <tr><strong>500m 1</strong></tr>
-                <tr>1:48.8</tr>
-                <tr>1:50.2</tr>
-                <tr>1:44.8</tr>
+                <th><strong>500m 1</strong></th>
+                <th>1:48.8</th>
+                <th>1:50.2</th>
+                <th>1:44.8</th>
             </tr>
             <tr>
-                <tr><strong>500m 2</strong></tr>
-                <tr>1:48.8</tr>
-                <tr>1:49.2</tr>
-                <tr>1:50.2</tr>
+                <th><strong>500m 2</strong></th>
+                <th>1:48.8</th>
+                <th>1:49.2</th>
+                <th>1:50.2</th>
             </tr>
             <tr>
-                <tr><strong>500m 3</strong></tr>
-                <tr>1:48.8</tr>
-                <tr>1:48.2</tr>
-                <tr>1:50.8</tr>
+                <th><strong>500m 3</strong></th>
+                <th>1:48.8</th>
+                <th>1:48.2</th>
+                <th>1:50.8</th>
             </tr>
             <tr>
-                <tr><strong>500m 4</strong></tr>
-                <tr>1:48.8</tr>
-                <tr>1:47.2</tr>
-                <tr>1:49.2</tr>
+                <th><strong>500m 4</strong></th>
+                <th>1:48.8</th>
+                <th>1:47.2</th>
+                <th>1:49.2</th>
             </tr>
         </tbody>
     </table>
@@ -141,9 +138,9 @@
             errorMessage = "Enter information";
             return;
         }
-        if (distance < 0 || distance > 100000 || distance % 250 != 0)
+        if (distance < 250 || distance > 100000 || distance % 250 != 0)
         {
-            errorMessage = "Enter a valid distance (must be a multiple of 250 between 0 and 100,000)";
+            errorMessage = "Enter a valid distance (must be a multiple of 250 between 250 and 100,000)";
             return;
         }
         if (targetMin < 0 || targetMin > 1000 || 
@@ -168,17 +165,17 @@
         int remainder = distance.Value % distanceOptions.Value;
         int finalTotalSegments = remainder > 0 ? totalSegments + 1 : totalSegments;
 
-        <!--calculate base split for positive and negative strategy to use-->
+        //calculate base split for positive and negative strategy to use
         int targetTime = (targetMin.Value * 60) + targetSec.Value;
         double baseSplit = (double)targetTime / distance.Value * 500;
         int segmentRow = 0;
         
-        <!--creates multiple splits depending on amount of segments-->
+        //creates multiple splits depending on amount of segments
         for (int start = 0; start < distance.Value; start += distanceOptions.Value)
         {
             int segmentDistance = Math.Min(distanceOptions.Value, distance.Value - start);
             
-            <!--calculate equal split strategy-->
+            //calculate equal split strategy
             if (strategyOptions == "Equal")
             {
             int  minutes = (int)(baseSplit / 60);
@@ -186,7 +183,7 @@
             resultText = $"{minutes}:{seconds:00.0}"; 
             }
 
-            <!--calculate negative split strategy-->
+            //calculate negative split strategy
             else if (strategyOptions == "Negative")
             {
                 double actualitySegment = finalTotalSegments > 1 ? -1.0 + (2.0 * segmentRow / (finalTotalSegments - 1)) : 0;
@@ -197,7 +194,7 @@
                 resultText = $"{minutes}:{seconds:00.0}";
             }
 
-            <!--calculate positive split strategy-->
+            //calculate positive split strategy
             else if (strategyOptions == "Positive")
             {
                 double actualitySegment = finalTotalSegments > 1 ? -1.0 + (2.0 * segmentRow / (finalTotalSegments - 1)) : 0;
@@ -208,7 +205,7 @@
                 resultText = $"{minutes}:{seconds:00.0}";
             }
 
-            <!--adding the results to table-->
+            //adding the results to table
             segments.Add(new SegmentResult
             {
                 Number = segmentDistance,

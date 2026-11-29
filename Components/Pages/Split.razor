@@ -1,6 +1,4 @@
 ﻿@page "/split-calculator"
-@using System.Runtime.CompilerServices
-@using Microsoft.EntityFrameworkCore
 @rendermode InteractiveServer
 
 <h3>Split Calculator</h3>
@@ -56,9 +54,9 @@
             errorMessage = "Enter information";
             return;
         }
-        if (distance < 0 || distance > 100000)
+        if (distance < 100 || distance > 100000)
         {
-            errorMessage = "Enter a valid distance";
+            errorMessage = "Enter a valid distance (100M minimum)";
             return;
         }
         if (targetMin < 0 || targetMin > 1000 || 
