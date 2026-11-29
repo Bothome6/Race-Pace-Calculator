@@ -1,5 +1,6 @@
 @page "/predicted-time"
 @rendermode InteractiveServer
+<PageTitle>Time Predictor</PageTitle>
 
 <h1>Split Predictor</h1>
 <div>
@@ -61,7 +62,7 @@
 
 <div>
     <h2><strong>Formula Used</strong></h2>
-    <p>This page uses Paul's Law model. In rowing communities, a separate rule-of-thumb called "Paul's Law" is also commonly discussed.</p>
+    <p>This page uses Paul's Law: for every doubling of distance, your 500m split slows by about 5 seconds. It is a rule of thumb, so treat the results as estimates for pacing and planning.</p>
     <p><strong>T₂ = T₁ × (D₂ / D₁)exponent</strong></p>
 
     <h4>Why do my predictions seem off?</h4>
@@ -82,9 +83,8 @@
 
     private int CalculateSplitTime()
     {
-        int targetTime = (targetMin.Value * 60) + targetSec.Value;
-        double pace = (double)targetTime / (double)distance.Value * 500; 
-        return (int)pace;
+        double targetTime = (targetMin.Value * 60) + targetSec.Value;
+        return (int)targetTime / distance.Value * 500;
     }
 
     private void CalculateAll()

@@ -7,6 +7,7 @@
 @using NEA_Rowing_Calculation_Website.Data
 @using NEA_Rowing_Calculation_Website.Model
 @rendermode InteractiveServer
+<PageTitle>Workout Generator</PageTitle>
 @inject IDbContextFactory<ApplicationDbContext> DbFactory
 
 <h2>Generate your rowing workout</h2>
@@ -80,7 +81,7 @@
 </div>
 
 <!--layout of the table-->
-@if (saved)
+@if (planSaved)
 {
     <div>
         <h5>Workout Plan</h5>
@@ -118,7 +119,7 @@
 @code
 {
     private Workout WorkoutFeature = new Workout();
-    private bool saved = false;
+    private bool planSaved = false;
     private int? CurrentMin;
     private int? CurrentSec;
     string errorMessage = "";
@@ -160,17 +161,15 @@
     private void Generating()
     {
 
-        saved = false;
+        planSaved = false;
         errorMessage = "";
+        resultText = null;
 
         //error message
         if (string.IsNullOrWhiteSpace(WorkoutFeature.PrimaryGoal) ||
         string.IsNullOrWhiteSpace(WorkoutFeature.ExperienceLevel) ||
         string.IsNullOrWhiteSpace(WorkoutFeature.SessionPerWeek) || 
-        string.IsNullOrWhiteSpace(WorkoutFeature.PlanFocus) || 
-        (CurrentMin is null || CurrentSec is null) ||
-        (CurrentMin <= 0 || CurrentMin >= 20) ||
-        (CurrentSec < 0 || CurrentSec >=59))
+        string.IsNullOrWhiteSpace(WorkoutFeature.PlanFocus))
         {
             errorMessage = "Please select an option in each feature.";
             return;
@@ -179,8 +178,14 @@
         //2k user info
         if (WorkoutFeature.PrimaryGoal == "2k Test")
         {
+            if (CurrentMin is null || CurrentSec is null)
+            {
+                errorMessage = "Enter your current 2k split";
+                return;
+            }
             if (CurrentMin < 0 || CurrentMin > 30 || 
-            CurrentSec < 0 || CurrentSec > 59)
+            CurrentSec < 0 || CurrentSec > 59 ||
+            CurrentMin == 0 && CurrentSec == 0)
             {
                 errorMessage = "Enter a valid time";
                 return;
@@ -215,12 +220,12 @@
             PlannedDate = Monday.AddDays(offset)
         }).ToList();
 
-        saved = true;
+        planSaved = true;
     }
 
     private async Task Saving()
     {
-        saved = true;
+        planSaved = true;
         AuthenticationState? auth = await AuthProvider.GetAuthenticationStateAsync();
         ClaimsPrincipal? user = auth.User;
         string? userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -245,7 +250,7 @@
         await using ApplicationDbContext? db = await DbFactory.CreateDbContextAsync();
         db.Workouts.Add(plan);
         await db.SaveChangesAsync();
-        saved = false;
+        planSaved = false;
 
         errorMessage = "Plan saved.";
     }

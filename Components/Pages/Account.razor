@@ -58,6 +58,10 @@ else
     </p>
 }
 }
+@if (!string.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
 
 @code {
     private string? userId;
@@ -115,8 +119,14 @@ else
 
     private async Task Done()
     {
+        message = "";
         if(nextSession is null)
         {
+            return;
+        }
+        if (nextSession.PlannedDate.Date > DateTime.Today)
+        {
+            message = "You can't mark a future session as done.";
             return;
         }
         else
@@ -142,6 +152,7 @@ else
 
     private async Task Abandon()
     {
+        message = "";
         if (activePlan is null)
         {
             return;
