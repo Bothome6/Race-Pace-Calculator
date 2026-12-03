@@ -8,7 +8,7 @@
     <label>Distance (meters):</label>
     <input type="number" @bind="distance" />
 </div>
-<h4>Target Time</h4>
+<h4>Time</h4>
 <div>
     <label>Minutes:</label>
     <input type="number" @bind="targetMin" />
@@ -74,13 +74,14 @@
             errorMessage = "Enter information";
             return;
         }
-        if (distance < 0 || distance > 100000)
+        if (distance < 100 || distance > 100000)
         {
             errorMessage = "Enter a valid distance";
             return;
         }
         if (targetMin < 0 || targetMin > 1000 || 
-        targetSec < 0 || targetSec > 59)
+        targetSec < 0 || targetSec > 59 ||
+        targetMin == 0 && targetSec == 0)
         {
             errorMessage = "Enter a valid time";
             return;
