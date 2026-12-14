@@ -4,6 +4,9 @@ namespace NEA_Rowing_Calculation_Website.Model
 {
     public sealed class WorkoutProgress
     {
+        ///////////////////////
+        //// Encapsulation ////
+        ///////////////////////
         public int TotalSessions { get; private set; }
         public int CompletedSessions { get; private set; }
 

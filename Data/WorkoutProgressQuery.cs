@@ -5,6 +5,9 @@ namespace NEA_Rowing_Calculation_Website.Data
 {
     internal static class WorkoutProgressQuery
     {
+        ///////////////////////
+        /// Cross-table SQL ///
+        ///////////////////////
         public static Task<WorkoutProgress?> ForPlanAsync(
             ApplicationDbContext db, int workoutId, string userId)
         {

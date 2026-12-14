@@ -9,6 +9,9 @@ namespace NEA_Rowing_Calculation_Website.Model
 {
     public class Workout
     {
+        ///////////
+        /// OOP ///
+        ///////////
         [Key]
         public int WorkoutID { get; set; }
         public string? UserID { get; set; } = "";
